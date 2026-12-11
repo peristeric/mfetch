@@ -25,7 +25,7 @@ palette='\033[7m\033[31m \033[31m \033[32m \033[32m \033[33m \033[33m \033[34m \
 printf '%b\n' "
 
     ${c5}     .-.         ${USER}${c0}@${c5}${host}
-    ${c5}  __/   (        ${c6}os${c0}      ${os_name} ${os_rel}
+    ${c5}  __/   (         ${c6}os${c0}      ${os_name} ${os_rel}
     ${c5}, '-.____\\       ${c6}kernel${c0}  ${kernel}
     ${c5} u=='/  \\        ${c6}shell${c0}   ${SHELL##*/}
     ${c5}    /_/  \\       ${c6}wm${c0}      ${wm}
