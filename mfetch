@@ -29,9 +29,10 @@ rev=$(printf '\033[7m')
 # palette
 palette="${rev}${c1} ${c1} ${c2} ${c2} ${c3} ${c3} ${c4} ${c4} ${c5} ${c5} ${c6} ${c6}${c0}"
 
+pad=$(printf '%9s' '')
 # output
 printf '%s\n' "
-    ${c5}     .-.         ${USER}${c0}@${c5}${host}
+    ${c5}     .-.${pad}${USER}${c0}@${c5}${host}
     ${c5}  __/   (        ${c6}os${c0}      ${os_name} ${os_rel}
     ${c5}, '-.____\\       ${c6}kernel${c0}  ${kernel}
     ${c5} u=='/  \\        ${c6}shell${c0}   ${SHELL##*/}
