@@ -1,35 +1,41 @@
 #!/bin/sh
 
+# System information
 host=$(hostname)
 kernel=$(uname -r)
 os_name=$(uname -s)
 os_rel=$(uname -r)
 
+# wm
 wm="not set"
 if [ -r "$HOME/.xinitrc" ]; then
-    while IFS= read -r line; do
-        [ "${line#exec }" = "$line" ] || wm="${line#exec }"
+    while IFS= read -r line || [ -n "$line" ]; do
+        case "$line" in
+            "exec "*) wm=${line#exec } ;;
+        esac
     done < "$HOME/.xinitrc"
 fi
 
-c0='\033[0m'
-c1='\033[31m'
-c2='\033[32m'
-c3='\033[33m'
-c4='\033[34m'
-c5='\033[35m'
-c6='\033[36m'
+# colors
+c0=$(printf '\033[0m')
+c1=$(printf '\033[31m')
+c2=$(printf '\033[32m')
+c3=$(printf '\033[33m')
+c4=$(printf '\033[34m')
+c5=$(printf '\033[35m')
+c6=$(printf '\033[36m')
+rev=$(printf '\033[7m')
 
-palette='\033[7m\033[31m \033[31m \033[32m \033[32m \033[33m \033[33m \033[34m \033[34m \033[35m \033[35m \033[36m \033[36m\033[0m'
+# palette
+palette="${rev}${c1} ${c1} ${c2} ${c2} ${c3} ${c3} ${c4} ${c4} ${c5} ${c5} ${c6} ${c6}${c0}"
 
-printf '%b\n' "
-
+# output
+printf '%s\n' "
     ${c5}     .-.        ${USER}${c0}@${c5}${host}
-    ${c5}  __/   (       ${c6}os${c0}       ${os_name} ${os_rel}
+    ${c5}  __/   (        ${c6}os${c0}      ${os_name} ${os_rel}
     ${c5}, '-.____\\       ${c6}kernel${c0}  ${kernel}
     ${c5} u=='/  \\        ${c6}shell${c0}   ${SHELL##*/}
     ${c5}    /_/  \\       ${c6}wm${c0}      ${wm}
     ${c5}  .-''   |
     ${c5} (  ${c6}____${c5}/${c6}_____   ${palette}
-
 "
